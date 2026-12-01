@@ -22,7 +22,7 @@
   <h2>Dinleyiciler (hesap açmadan kullananlar)</h2>
   <ul>
   <li>Hesap, ad ya da e-posta istemiyoruz.</li>
-  <li>Kaydettiğin sahneler, takip ettiğin sanatçı ve mekânlar ile "Sana göre" önerileri için öğrenilen tür tercihleri <strong>yalnızca telefonunda</strong> durur, bize gelmez. Uygulamayı silince silinir.</li>
+  <li>Kaydettiğin sahneler, takip ettiğin sanatçı ve mekânlar ile "Sana göre" önerileri için öğrenilen tür tercihleri <strong>yalnızca telefonunda</strong> durur, bize gelmez. Uygulamayı silince silinir. Tek istisna: bildirimleri açarsan takip ettiğin sanatçı ve mekânların listesi sunucuya gider (aşağıda "Bildirimler").</li>
   <li>Konum izni isteğe bağlıdır. İzin verirsen konumun yaklaşık olarak (yaklaşık 1 km) ve yalnızca telefonunda mesafe hesaplamak için kullanılır; sunucuya gönderilmez, saklanmaz.</li>
   <li>Bir sahneyi açtığında, kaydettiğinde ya da yol tarifi aldığında o sahne için <strong>kimliksiz</strong> bir sayaç artar. Sayaçta yalnızca sahne, ilçe ve zaman vardır; kim olduğun, cihazın ya da konumun yoktur.</li>
   </ul>
@@ -40,6 +40,15 @@
   <li><strong>Kapalı günler:</strong> takviminde kapattığın günler başka üyelere gösterilmez; yalnızca o günler için önerilmemeni sağlar.</li>
   </ul>
 
+  <h2>Bildirimler (isteğe bağlı)</h2>
+  <p>Bildirimler kapalı başlar. Uygulama sorar; "Aç" dersen telefonun izni de istenir. Ayarlar'daki düğmeyle istediğin an kapatabilirsin.</p>
+  <ul>
+  <li><strong>Açtığında sunucuya gidenler:</strong> telefonuna bildirim gönderilebilmesi için Google'ın verdiği <strong>bildirim adresi</strong> (cihaza özgü, rastgele bir kod), telefonun türü (Android ya da iOS), uygulamanın dili (Türkçe ya da İngilizce) ve dinleyiciysen takip ettiğin sanatçı ve mekânların listesi. Hesabınla girdiysen bu adres hesabına bağlanır.</li>
+  <li><strong>Ne için:</strong> dinleyiciye takip ettiği sanatçının yeni sahnesini, mekânın yeni gecesini ya da saat değişikliğini; sanatçı ve mekâna yeni teklif, karşı teklif, anlaşma, iptal ve yeni mesaj haberini vermek için.</li>
+  <li><strong>Bildirimde ne yazmaz:</strong> mesajın kendisi ve ücret bildirime hiç yazılmaz; yalnızca ne olduğu, kiminle, nerede ve ne zaman.</li>
+  <li>Bildirimleri kapattığında adres sunucudan hemen silinir. Uygulamayı silersen ya da telefon 270 gün boyunca hiç bağlanmazsa adres kendiliğinden silinir. Hesabını silince hesabına bağlı adres de silinir. Gönderim kayıtları (ne olayı, kime) 30 gün sonra silinir.</li>
+  </ul>
+
   <h2>Otomatik hesaplanan puanlar</h2>
   <p>Uygulama iki şeyi kendiliğinden hesaplar: bir ilanın sana ne kadar uyduğunu gösteren <strong>uyum puanı</strong> (tür, mesafe, ücret ve müsaitlikten) ve profilindeki <strong>sözünde durma oranı</strong> (sahne kayıtlarından). Bunlar yalnızca sıralama ve bilgi içindir; hiçbir hesap bu puanlara bakılarak kendiliğinden kapatılmaz ya da engellenmez. Sonuca itiraz etmek istersen bize yazabilirsin.</p>
 
@@ -50,6 +59,7 @@
   <ul>
   <li><strong>Hesabını açmak, profilini göstermek, teklif, mesaj ve sahne kayıtlarını tutmak:</strong> sözleşmenin kurulması ve ifası için gerekli olması (KVKK m.5/2-c).</li>
   <li><strong>Güvenlik, engelleme, şikâyetlerin incelenmesi, sözünde durma oranı ve değerlendirmeler:</strong> üyeler arasında güvenin sağlanmasına yönelik meşru menfaatimiz (KVKK m.5/2-f).</li>
+  <li><strong>Bildirimler:</strong> isteğe bağlıdır; senin açtığın hizmetin sunulması için gerekli olması (KVKK m.5/2-c). Kapatman başka hiçbir özelliği kapatmaz.</li>
   <li><strong>Sahne günü konum denetimi:</strong> isteğe bağlıdır; konum iznini verip vermemek sana kalmıştır ve vermemen hiçbir özelliği kapatmaz.</li>
   <li><strong>Yasal yükümlülükler</strong> (örneğin yetkili makamların talebi): hukuki yükümlülüğün yerine getirilmesi (KVKK m.5/2-ç).</li>
   </ul>
@@ -60,6 +70,7 @@
   <li>Verileri satmıyoruz, reklam için kullanmıyoruz. Uygulamada reklam ve üçüncü taraf analitik yok.</li>
   <li><strong>Supabase</strong> (barındırma ve veritabanı): bütün hesap verileri Supabase'in Frankfurt'taki (Almanya) sunucularında saklanır. Bu, verilerin yurt dışına aktarılması anlamına gelir.</li>
   <li><strong>OpenFreeMap</strong> (harita görüntüleri): harita açıldığında telefonun harita görüntülerini OpenFreeMap'in sunucularından ister. Bu sırada sunucu, her web sitesinde olduğu gibi IP adresini görebilir; OpenFreeMap hesap, çerez ya da kullanıcı kaydı tutmaz. Harita verisi © OpenStreetMap katkıcıları.</li>
+  <li><strong>Google (Firebase Cloud Messaging)</strong>, yalnızca bildirimleri açtıysan: bildirimi telefonuna Google'ın bildirim servisi ulaştırır. Google bildirim adresini, bildirimin başlığını ve kısa metnini görür; sunucuları ABD başta olmak üzere yurt dışındadır. Firebase'in analiz özelliği uygulamada kapalıdır.</li>
   <li>Yetkili kamu kurum ve kuruluşları, yalnızca kanunen zorunlu olduğunda.</li>
   </ul>
 
@@ -67,6 +78,7 @@
   <ul>
   <li>Hesap verilerini hesabın açık olduğu sürece saklarız. Hesabını sildiğinde profilin, fotoğrafların, ilanların, tekliflerin ve mesajların hemen silinir.</li>
   <li>Altyapı sağlayıcısının güvenlik kayıtları (IP adresi, giriş zamanı) kısa süre tutulur ve en geç 30 gün içinde kendiliğinden silinir.</li>
+  <li>Bildirim adresi bildirimler açık olduğu sürece saklanır; kapattığında hemen, 270 gün kullanılmazsa kendiliğinden silinir.</li>
   <li>Kimliksiz sahne sayaçları kişisel veri içermez ve toplam olarak saklanır.</li>
   </ul>
 
@@ -99,7 +111,7 @@
   <h2>Listeners (no account)</h2>
   <ul>
   <li>We ask for no account, name or email.</li>
-  <li>Saved shows, the artists and venues you follow, and the genre taste behind "For you" stay <strong>on your phone only</strong> and never reach us. They go when you delete the app.</li>
+  <li>Saved shows, the artists and venues you follow, and the genre taste behind "For you" stay <strong>on your phone only</strong> and never reach us. They go when you delete the app. The one exception: if you turn notifications on, the list of artists and venues you follow goes to our server (see "Notifications" below).</li>
   <li>Location is optional. If allowed, it is used approximately (about 1 km) and only on your phone to work out distance; it is not sent to our server or stored.</li>
   <li>When you open or save a show, or ask for directions, an <strong>anonymous</strong> counter for that show goes up. It holds only the show, the district and the time, nothing about you, your device or your location.</li>
   </ul>
@@ -117,6 +129,15 @@
   <li><strong>Closed days:</strong> days you close in your calendar are not shown to other members; they only keep you from being suggested for those days.</li>
   </ul>
 
+  <h2>Notifications (optional)</h2>
+  <p>Notifications start off. The app asks; if you tap "Turn on", your phone asks for its permission too. You can turn them off at any time with the switch in Settings.</p>
+  <ul>
+  <li><strong>What goes to our server when you turn them on:</strong> the <strong>notification address</strong> Google gives your phone so notifications can reach it (a random code tied to the device), the type of phone (Android or iOS), the app's language (English or Turkish) and, for listeners, the list of artists and venues you follow. If you are signed in, the address is linked to your account.</li>
+  <li><strong>What for:</strong> to tell listeners about a new show by an artist they follow, a new night at a venue they follow, or a changed time; and to tell artists and venues about a new offer, counter-offer, deal, cancellation or new message.</li>
+  <li><strong>What a notification never says:</strong> the text of a message and any fee are never put in a notification; only what happened, with whom, where and when.</li>
+  <li>When you turn notifications off, the address is deleted from our server at once. If you delete the app or the phone does not connect for 270 days, it is deleted automatically. Deleting your account deletes an address linked to it. Delivery records (which event, to whom) are deleted after 30 days.</li>
+  </ul>
+
   <h2>Automatically worked-out scores</h2>
   <p>The app works out two things on its own: a <strong>fit score</strong> showing how well a listing suits you (from genre, distance, fee and availability) and the <strong>reliability share</strong> on your profile (from gig records). They are used for ordering and information only; no account is closed or blocked automatically because of them. If you want to challenge a result, write to us.</p>
 
@@ -127,6 +148,7 @@
   <ul>
   <li><strong>Running your account, showing your profile, keeping offers, messages and gig records:</strong> necessary to set up and perform our agreement with you (KVKK art. 5/2-c; GDPR art. 6(1)(b)).</li>
   <li><strong>Safety, blocking, handling reports, the reliability share and reviews:</strong> our legitimate interest in trust between members (KVKK art. 5/2-f; GDPR art. 6(1)(f)).</li>
+  <li><strong>Notifications:</strong> optional; necessary to provide the service you switched on (KVKK art. 5/2-c; GDPR art. 6(1)(b)). Turning them off switches nothing else off.</li>
   <li><strong>Gig-day location check:</strong> optional; whether you allow location is up to you, and saying no switches nothing off.</li>
   <li><strong>Legal obligations</strong> (for example, requests from authorities): KVKK art. 5/2-ç; GDPR art. 6(1)(c).</li>
   </ul>
@@ -137,6 +159,7 @@
   <li>We do not sell data or use it for advertising. There are no ads and no third-party analytics in the app.</li>
   <li><strong>Supabase</strong> (hosting and database): all account data is stored on Supabase servers in Frankfurt, Germany, which is a transfer of data outside Turkey.</li>
   <li><strong>OpenFreeMap</strong> (map images): when a map opens, your phone requests map images from OpenFreeMap's servers, which, like any website, can see your IP address. OpenFreeMap keeps no accounts, cookies or user records. Map data © OpenStreetMap contributors.</li>
+  <li><strong>Google (Firebase Cloud Messaging)</strong>, only if you turned notifications on: Google's notification service delivers each notification to your phone. Google sees the notification address and the notification's title and short text; its servers are outside Turkey, mainly in the United States. Firebase analytics is switched off in the app.</li>
   <li>Public authorities, only where the law requires it.</li>
   </ul>
 
@@ -144,6 +167,7 @@
   <ul>
   <li>Account data is kept while your account is open. When you delete your account, your profile, photos, listings, offers and messages are deleted at once.</li>
   <li>The hosting provider's security logs (IP address, sign-in time) are kept briefly and deleted automatically within 30 days.</li>
+  <li>The notification address is kept while notifications are on; it is deleted at once when you turn them off, and automatically after 270 days without use.</li>
   <li>Anonymous show counters hold no personal data and are kept as totals.</li>
   </ul>
 
